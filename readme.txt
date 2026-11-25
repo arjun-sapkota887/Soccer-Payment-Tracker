@@ -8,3 +8,8 @@ I updated addgame.php to automatically generate a unique ID for each soccer game
 In addgame.php, I used session_start() and a session variable called gameProcessed to remember whether a game submission has already been saved.
 PHP checks gameProcessed before saving a new record. After writing the record, the session variable is set to true. This prevents the same POST request from adding another game when the page is refreshed. I also added an Add Another Game link. Opening this link resets the session variable and allows another game to be submitted.
 In games.php,I updated preg_match() to separate the Game ID, date, and fee from each record in games.dat.
+
+In payments.php, I used POST to get the game ID, player name and amount paid from the form. I used preg_match() to validate the inputs.I read games.dat to check whether the entered game ID exists. I also get the game fee and make sure the payment isn't more than the fee. I read payments.dat and check if the player is already registered for the same game. If not, I save the new record using fopen() and fwrite().I used a string called updatedData to store all the payment records while replacing the amount paid for the selected player. I then use "w" mode to write the updated records back to payments.dat. I calculate the outstanding balance by subtracting the amount paid from the game fee. The status is Paid, Partial or Unpaid depending on how much the player paid.
+
+In summary.php, I used a while loop to read games.dat. Inside this loop, I used another while loop to read payments.dat and find players for the current game.
+I calculate the number of players, total expected payment, collected payment and remaining balance. I display the results in an HTML table.
