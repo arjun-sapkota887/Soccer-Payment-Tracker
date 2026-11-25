@@ -2,7 +2,7 @@
 
 <html>
     <head>
-        <title>Games</title>
+        <title>Summary</title>
     </head>
     <body>
         <p>Display the financial calculations</p>

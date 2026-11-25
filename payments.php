@@ -3,7 +3,7 @@
 
 <html>
     <head>
-        <title>Games</title>
+        <title>Payments</title>
     </head>
     <body>
         <p>manage players and their payements</p>

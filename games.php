@@ -8,6 +8,7 @@
     <body>
         <p>Display registered games</p>
         <a href="index.html">Homepage</a>
+
     </body>
 
 </html>
