@@ -4,4 +4,7 @@ Another games.dat - to store the game date and player fee data.
 In addgame.php, I created an HTML form using the POST method to collect the game date and fee per player. I used isset() to check if the form values were submitted. The values are stored in $gameDate and $gameFee.
 I used if and elseif statements to check for empty inputs and invalid fees. preg_match() checks that the fee contains only numbers, and zero is rejected. For valid input, the date and fee are joined with a comma. fopen() opens games.dat in append mode, fwrite() saves the record, and fclose() closes the file.
 In games.php, fopen() opens games.dat in read mode. A while loop with feof() and fgets() reads and displays the saved records one line at a time. fclose() closes the file.
-
+I updated addgame.php to automatically generate a unique ID for each soccer game. The PHP code reads games.dat using fopen(), fgets(), and a while loop. I used preg_match() to separate the existing Game IDs and find the highest ID. The new Game ID is calculated by adding 1 to the highest ID.
+In addgame.php, I used session_start() and a session variable called gameProcessed to remember whether a game submission has already been saved.
+PHP checks gameProcessed before saving a new record. After writing the record, the session variable is set to true. This prevents the same POST request from adding another game when the page is refreshed. I also added an Add Another Game link. Opening this link resets the session variable and allows another game to be submitted.
+In games.php,I updated preg_match() to separate the Game ID, date, and fee from each record in games.dat.
