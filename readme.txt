@@ -1,15 +1,27 @@
-The initial step is same as my other 2 assignmnets. I made a folder A3 locally and used vs code to write code and transfer all the files from vscode to ssh server using scp and then from inside the peicloud server pushed the code to github. The command used to transfer the files to the course sever is: scp -r "/Users/arjunsapkota/Desktop/Fall 2026/CS-2060-Web Development/Assignments/A3/"* node129@peicloud.ca:/home/node129/A3/ .or scp test.php node129@peicloud.ca:/home/node129/A3/ .
-Here are the files creted so far with their functionality, index.html - homepage, addgame.php-page for adding soccer games, games.php - page for viewing registered games, payments.php - page for tracking players payments, summary.php - page for displaying financial summaries. 
-Another games.dat - to store the game date and player fee data.
-In addgame.php, I created an HTML form using the POST method to collect the game date and fee per player. I used isset() to check if the form values were submitted. The values are stored in $gameDate and $gameFee.
-I used if and elseif statements to check for empty inputs and invalid fees. preg_match() checks that the fee contains only numbers, and zero is rejected. For valid input, the date and fee are joined with a comma. fopen() opens games.dat in append mode, fwrite() saves the record, and fclose() closes the file.
-In games.php, fopen() opens games.dat in read mode. A while loop with feof() and fgets() reads and displays the saved records one line at a time. fclose() closes the file.
-I updated addgame.php to automatically generate a unique ID for each soccer game. The PHP code reads games.dat using fopen(), fgets(), and a while loop. I used preg_match() to separate the existing Game IDs and find the highest ID. The new Game ID is calculated by adding 1 to the highest ID.
-In addgame.php, I used session_start() and a session variable called gameProcessed to remember whether a game submission has already been saved.
-PHP checks gameProcessed before saving a new record. After writing the record, the session variable is set to true. This prevents the same POST request from adding another game when the page is refreshed. I also added an Add Another Game link. Opening this link resets the session variable and allows another game to be submitted.
-In games.php,I updated preg_match() to separate the Game ID, date, and fee from each record in games.dat.
+I made the A3 folder locally and used VS Code to write my files. I transferred them to peicloud using scp, then committed and pushed changes to GitHub from the server.
 
-In payments.php, I used POST to get the game ID, player name and amount paid from the form. I used preg_match() to validate the inputs.I read games.dat to check whether the entered game ID exists. I also get the game fee and make sure the payment isn't more than the fee. I read payments.dat and check if the player is already registered for the same game. If not, I save the new record using fopen() and fwrite().I used a string called updatedData to store all the payment records while replacing the amount paid for the selected player. I then use "w" mode to write the updated records back to payments.dat. I calculate the outstanding balance by subtracting the amount paid from the game fee. The status is Paid, Partial or Unpaid depending on how much the player paid.
+Files:
+- index.html: homepage and links to all pages (lines 16-22).
+- games.dat stores GameID,date,fee. payments.dat stores GameID,playerName,amountPaid. Both are text files read by PHP.
 
-In summary.php, I used a while loop to read games.dat. Inside this loop, I used another while loop to read payments.dat and find players for the current game.
-I calculate the number of players, total expected payment, collected payment and remaining balance. I display the results in an HTML table.
+addgame.php:
+- Lines 41-53 use a POST form for game date and fee. Lines 63-79 use isset() and preg_match() to check the inputs.
+- Lines 86-103 read games.dat, use preg_match() to get old IDs and find the highest one. I add 1 for the next Game ID.
+- Lines 105-109 append the new record using fopen(), fwrite() and fclose().
+- Lines 2-6 and 80-119 use a session flag so refreshing a submitted form does not save the game twice. The Add Another Game link (55-59) resets it through a new page request.
+
+games.php:
+- Lines 43-60 read games.dat one line at a time with fgets() and feof(). preg_match() separates the ID, date and fee to display in a table.
+
+payments.php:
+- Lines 36-70 receive registration using POST and validate the fields. Lines 74-95 check games.dat for the ID and fee.
+- Lines 97-129 check payments.dat for the same player and game before appending a record.
+- Lines 164-208 validate a payment update. Lines 210-244 read payments.dat, replace the matching payment in updatedData and rewrite the file with "w" mode.
+- Lines 271-330 read both files to calculate fee minus amount paid, then show Paid, Partial or Unpaid.
+
+summary.php:
+- Lines 48-79 use nested while loops to read each game and find its players in payments.dat.
+- Lines 81-92 calculate expected = players * fee, and outstanding = expected - collected, then display the table.
+
+CSS:
+- All pages link styles.css (index.html line 6). In styles.css, lines 2-50 set the background, green header, navigation and white sections. Lines 61-108 style links, forms and tables so the pages look consistent.

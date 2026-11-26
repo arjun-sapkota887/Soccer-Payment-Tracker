@@ -1,16 +1,80 @@
+
 <!DOCTYPE html>
 <html>
     <head>
         <title>Soccer Payment Tracker</title>
+        <link rel="stylesheet" type="text/css" href="styles.css">
     </head>
-    <body>
-        <h1>Soccer Payment Tracker</h1>
-        <p>This website tracks the status of the money paid by the players for certain games and users can track payments for individual soccer games. </p>
 
-        <a href="addgame.php">Add a game</a>
-        <a href="games.php">View games</a>
-        <a href="payments.php">Payments</a>
-        <a href="summary.php">Summary</a>
-        
+    <body>
+
+        <header>
+            <h1>Soccer Payment Tracker</h1>
+            <p>Manage soccer games and player payments in one place</p>
+        </header>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="addgame.php">Add Game</a>
+            <a href="games.php">View Games</a>
+            <a href="payments.php">Payments</a>
+            <a href="summary.php">Summary</a>
+        </nav>
+
+        <main>
+
+            <section>
+                <h2>Welcome</h2>
+
+                <p>
+                    This website helps organize soccer games and track
+                    payments made by players. You can register new games,
+                    add players, update their payments and check how
+                    much money is still outstanding.
+                </p>
+            </section>
+
+            <section>
+                <h2>Manage Soccer Games</h2>
+
+                <p>
+                    Add a new soccer game with its date and fee per player.
+                    You can also view all the games that have been registered.
+                </p>
+
+                <a class="action-link" href="addgame.php">Add a Game</a>
+                <a class="action-link" href="games.php">View Games</a>
+            </section>
+
+            <section>
+                <h2>Manage Player Payments</h2>
+
+                <p>
+                    Register players for existing games, record their
+                    payments and update the total amount paid.
+                    You can also check whether each player has paid
+                    fully, partially or not at all.
+                </p>
+
+                <a class="action-link" href="payments.php">Manage Payments</a>
+            </section>
+
+            <section>
+                <h2>Payment Summary</h2>
+
+                <p>
+                    View the total expected payment, collected amount
+                    and outstanding balance for each soccer game.
+                </p>
+
+                <a class="action-link" href="summary.php">View Summary</a>
+            </section>
+
+        </main>
+
+        <footer>
+            <p>Soccer Payment Tracker</p>
+        </footer>
+
     </body>
 </html>
